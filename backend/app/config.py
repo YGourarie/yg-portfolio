@@ -1,7 +1,9 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
 
 class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
     anthropic_api_key: Optional[str] = None
     smtp_host: str = "smtp.gmail.com"
     smtp_port: int = 587
@@ -13,8 +15,5 @@ class Settings(BaseSettings):
     @property
     def origins(self) -> list[str]:
         return [o.strip() for o in self.allowed_origins.split(",")]
-
-    class Config:
-        env_file = ".env"
 
 settings = Settings()
