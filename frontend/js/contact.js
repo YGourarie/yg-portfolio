@@ -75,6 +75,8 @@ form.addEventListener('submit', async (e) => {
   submitBtn.classList.add('btn--loading');
   if (formError) formError.textContent = '';
 
+  let succeeded = false;
+
   try {
     const response = await fetch(CONTACT_API, {
       method: 'POST',
@@ -87,6 +89,7 @@ form.addEventListener('submit', async (e) => {
     });
 
     if (response.ok) {
+      succeeded = true;
       form.hidden = true;
       if (successEl) successEl.hidden = false;
     } else if (response.status === 422) {
@@ -99,8 +102,10 @@ form.addEventListener('submit', async (e) => {
   } catch {
     if (formError) formError.textContent = 'Could not reach the server. Please try again later.';
   } finally {
-    submitBtn.textContent = 'Send message';
-    submitBtn.classList.remove('btn--loading');
+    if (!succeeded) {
+      submitBtn.textContent = 'Send message';
+      submitBtn.classList.remove('btn--loading');
+    }
   }
 });
 
