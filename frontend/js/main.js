@@ -36,8 +36,9 @@ if (menuBtn && navLinks) {
 const phrases = [
   'Python developer.',
   'Backend engineer.',
+  'System thinker.',
   'Building with AI.',
-  'Available for work.',
+  'Available for freelance.',
 ];
 
 const typewriterEl = document.getElementById('typewriter');
