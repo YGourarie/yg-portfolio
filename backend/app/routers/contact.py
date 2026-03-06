@@ -1,12 +1,12 @@
 import logging
+import aiosmtplib
+from email.message import EmailMessage
 from fastapi import APIRouter, Request
 from pydantic import BaseModel, EmailStr, field_validator
-from slowapi import Limiter
-from slowapi.util import get_remote_address
 from app.config import settings
+from app.limiter import limiter
 
 logger = logging.getLogger(__name__)
-limiter = Limiter(key_func=get_remote_address)
 router = APIRouter()
 
 class ContactRequest(BaseModel):
@@ -25,7 +25,10 @@ class ContactRequest(BaseModel):
 @limiter.limit("5/hour")
 async def contact(request: Request, body: ContactRequest):
     if settings.smtp_user and settings.smtp_password:
-        await _send_email(body)
+        try:
+            await _send_email(body)
+        except Exception:
+            logger.exception("Failed to send contact email from %s <%s>", body.name, body.email)
     else:
         logger.info(
             "CONTACT FORM [no email configured]: from=%s <%s> message=%r",
@@ -34,8 +37,6 @@ async def contact(request: Request, body: ContactRequest):
     return {"received": True}
 
 async def _send_email(body: ContactRequest):
-    import aiosmtplib
-    from email.message import EmailMessage
     msg = EmailMessage()
     msg["From"] = settings.smtp_user
     msg["To"] = settings.contact_email or settings.smtp_user
