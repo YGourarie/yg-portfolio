@@ -181,9 +181,96 @@
       </div>
     </section>
 
-    <!-- Placeholder anchors for future sections -->
+    <!-- Placeholder anchor for future Chat section -->
     <div id="chat"></div>
-    <div id="contact"></div>
+
+    <!-- Contact -->
+    <section class="contact reveal" id="contact">
+      <div class="contact__inner">
+        <div class="contact__meta">
+          <span class="section-label">03 — Contact</span>
+          <h2 class="contact__heading">Let's talk</h2>
+          <p class="contact__subtext">
+            Have a project in mind or want to discuss opportunities?
+            Send a message and I'll get back to you.
+          </p>
+        </div>
+
+        <div class="contact__right">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-field">
+              <label class="form-field__label" for="contactName">Name</label>
+              <input
+                class="form-field__input"
+                type="text"
+                id="contactName"
+                name="name"
+                autocomplete="name"
+                placeholder="Your name"
+              >
+              <span class="form-field__error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contactEmail">Email</label>
+              <input
+                class="form-field__input"
+                type="email"
+                id="contactEmail"
+                name="email"
+                autocomplete="email"
+                placeholder="your@email.com"
+              >
+              <span class="form-field__error" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="contactMessage">Message</label>
+              <textarea
+                class="form-field__input form-field__input--textarea"
+                id="contactMessage"
+                name="message"
+                rows="5"
+                placeholder="What's on your mind?"
+              ></textarea>
+              <span class="form-field__error" id="messageError" role="alert"></span>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn--primary" id="contactSubmit">
+                Send message
+              </button>
+              <span class="form-status form-status--error" id="formError" role="alert"></span>
+            </div>
+          </form>
+
+          <div class="contact-success" id="contactSuccess" hidden>
+            <div class="terminal">
+              <div class="terminal__header">
+                <span class="terminal__dot terminal__dot--red"></span>
+                <span class="terminal__dot terminal__dot--yellow"></span>
+                <span class="terminal__dot terminal__dot--green"></span>
+                <span class="terminal__title">message.py</span>
+              </div>
+              <div class="terminal__body">
+                <div class="terminal__line">
+                  <span class="terminal__prompt">$</span>
+                  <span class="terminal__cmd"> python send_message.py</span>
+                </div>
+                <div class="terminal__line terminal__line--output">
+                  <span class="terminal__key">status</span>
+                  <span class="terminal__op"> = </span>
+                  <span class="terminal__string">"delivered"</span>
+                </div>
+                <div class="terminal__line terminal__line--output">
+                  <span class="terminal__comment"># Message received. I'll be in touch soon.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -198,5 +285,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>
