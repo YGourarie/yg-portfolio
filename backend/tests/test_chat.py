@@ -26,4 +26,4 @@ async def test_chat_stub_when_no_api_key(monkeypatch):
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
         response = await client.post("/chat", json=VALID_PAYLOAD)
     assert response.status_code == 200
-    assert b"not configured" in response.content or len(response.content) > 0
+    assert b"not configured" in response.content
