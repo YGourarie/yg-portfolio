@@ -4,8 +4,30 @@
 const nav = document.getElementById('nav');
 
 window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 50);
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
 }, { passive: true });
+
+
+// ============================================================
+// Mobile menu toggle
+// ============================================================
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.querySelector('.nav__links');
+
+if (menuBtn && navLinks) {
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('nav__links--open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close menu when a link is clicked
+  navLinks.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('nav__links--open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 
 // ============================================================
@@ -25,6 +47,7 @@ let isDeleting = false;
 let isPaused = false;
 
 function typewrite() {
+  if (!typewriterEl) return;
   const current = phrases[phraseIndex];
 
   if (isPaused) {
@@ -56,7 +79,7 @@ function typewrite() {
   }
 }
 
-setTimeout(typewrite, 950);
+if (typewriterEl) setTimeout(typewrite, 950);
 
 
 // ============================================================
@@ -99,7 +122,7 @@ document.querySelectorAll('.skills__grid').forEach(el => gridObserver.observe(el
 
 
 // ============================================================
-// Smooth scroll for anchor links
+// Smooth scroll — reads nav height dynamically for offset
 // ============================================================
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
@@ -107,8 +130,8 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     const target = document.querySelector(id);
     if (!target) return;
     e.preventDefault();
-    const offset = 80;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    const navHeight = nav ? nav.offsetHeight : 80;
+    const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });
